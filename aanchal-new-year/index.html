@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0710" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Happy New Year, Bubu</title>
+    <meta
+      name="description"
+      content="A New Year letter from Aditya to Aanchal, his Bubu. Together since 2017."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Happy New Year, Bubu" />
+    <meta
+      property="og:description"
+      content="A letter from Aditya to Aanchal. Ten years since 2017, and every moment of 2027 still ahead."
+    />
+    <meta property="og:image" content="https://addyklicks.github.io/test_repository/aanchal-new-year/assets/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://addyklicks.github.io/test_repository/aanchal-new-year/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Happy New Year, Bubu" />
+    <meta
+      name="twitter:description"
+      content="A letter from Aditya to Aanchal. Ten years since 2017, and every moment of 2027 still ahead."
+    />
+    <meta name="twitter:image" content="https://addyklicks.github.io/test_repository/aanchal-new-year/assets/og.jpg" />
+    <link rel="canonical" href="https://addyklicks.github.io/test_repository/aanchal-new-year/" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/card.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+    <button class="music" id="musicToggle" type="button" aria-pressed="false">
+      <span class="music-icon" aria-hidden="true"></span>
+      <span id="musicLabel">Music</span>
+    </button>
+
+    <main id="stage">
+      <section class="scene intro is-active" id="scene-intro" aria-label="Sealed letter">
+        <p class="eyebrow" id="introEyebrow"></p>
+        <h1 class="intro-name" id="envelopeTo"></h1>
+        <button class="envelope" id="openCard" type="button" aria-label="Open the letter">
+          <span class="envelope-shadow"></span>
+          <span class="letter-peek">
+            <span class="letter-peek-text">For you, Bubu</span>
+          </span>
+          <span class="envelope-back"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-front"></span>
+          <span class="wax-seal" aria-hidden="true">
+            <span class="wax-mark">A</span>
+          </span>
+        </button>
+        <p class="tap-hint" id="introHint"></p>
+      </section>
+
+      <section class="scene countdown" id="scene-countdown" hidden>
+        <p class="eyebrow" id="countKicker"></p>
+        <div class="year-stack" aria-live="polite">
+          <p class="year year-from" id="yearFrom"></p>
+          <p class="year year-to" id="yearTo"></p>
+        </div>
+        <p class="since" id="sinceLabel"></p>
+        <p class="years-line" id="yearsLine"></p>
+        <p class="days-line" id="daysLine"></p>
+      </section>
+
+      <section class="scene story" id="scene-story" hidden>
+        <p class="eyebrow" id="storyKicker"></p>
+        <ol class="timeline" id="timeline"></ol>
+        <article class="beat" id="beatCard">
+          <p class="beat-year" id="beatYear"></p>
+          <h1 class="beat-title" id="beatTitle"></h1>
+          <p class="beat-text" id="beatText"></p>
+        </article>
+      </section>
+
+      <section class="scene letter" id="scene-calm" hidden>
+        <p class="eyebrow" id="calmKicker"></p>
+        <h1 class="letter-title" id="calmTitle"></h1>
+        <p class="letter-body" id="calmBody"></p>
+      </section>
+
+      <section class="scene letter" id="scene-year" hidden>
+        <p class="eyebrow" id="yearKicker"></p>
+        <h1 class="letter-title" id="yearTitle"></h1>
+        <p class="letter-body" id="yearBody"></p>
+      </section>
+
+      <section class="scene photo" id="scene-photo" hidden>
+        <figure class="polaroid" id="polaroid">
+          <span class="polaroid-glow" aria-hidden="true"></span>
+          <picture>
+            <source id="usPhotoWebp" type="image/webp" />
+            <img id="usPhoto" alt="" />
+          </picture>
+          <figcaption id="photoCaption"></figcaption>
+        </figure>
+      </section>
+
+      <section class="scene letter vow" id="scene-vow" hidden>
+        <p class="eyebrow" id="vowKicker"></p>
+        <h1 class="letter-title" id="vowTitle"></h1>
+        <p class="letter-body" id="vowBody"></p>
+      </section>
+
+      <section class="scene finale" id="scene-finale" hidden>
+        <p class="finale-kicker">2027</p>
+        <h1 class="finale-title" id="finaleTitle"></h1>
+        <p class="finale-sub" id="finaleSub"></p>
+        <p class="finale-sign" id="finaleSign"></p>
+        <button class="replay" id="replayBtn" type="button"></button>
+      </section>
+    </main>
+
+    <p class="continue-hint" id="continueHint" hidden></p>
+
+    <noscript>
+      <div class="noscript">
+        <h1>Happy New Year, Bubu</h1>
+        <p>A letter from Aditya to Aanchal. Please enable JavaScript to open the card.</p>
+      </div>
+    </noscript>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="./js/config.js"></script>
+    <script src="./js/fireworks.js"></script>
+    <script src="./js/audio.js"></script>
+    <script src="./js/card.js"></script>
+  </body>
+</html>
